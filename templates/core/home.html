@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="jumbotron text-center py-5 bg-light">
+    <h1 class="display-4">Welcome to My Educational Portfolio</h1>
+    <p class="lead">I'm an educator sharing knowledge and resources with my students.</p>
+    <hr class="my-4">
+    <p>Explore my blog posts, lecture materials, and resources.</p>
+    <a class="btn btn-primary btn-lg" href="{% url 'core:about' %}" role="button">Learn more about me</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-book resource-icon"></i>
+                <h5 class="card-title">Blog Posts</h5>
+                <p class="card-text">Read my latest thoughts and insights on education and technology.</p>
+                <a href="{% url 'blog:post_list' %}" class="btn btn-outline-primary">View Blog</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-file-alt resource-icon"></i>
+                <h5 class="card-title">Resources</h5>
+                <p class="card-text">Access lecture slides, assignments, and other educational materials.</p>
+                <a href="{% url 'resources:course_list' %}" class="btn btn-outline-primary">Browse Resources</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-envelope resource-icon"></i>
+                <h5 class="card-title">Contact</h5>
+                <p class="card-text">Get in touch with me for collaborations or inquiries.</p>
+                <a href="{% url 'core:contact' %}" class="btn btn-outline-primary">Contact Me</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
